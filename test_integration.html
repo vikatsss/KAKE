@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candy Cafe - Test Integracji</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #eee;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #game-frame {
+            width: 100%;
+            max-width: 600px;
+            height: 80vh;
+            border: 5px solid #333;
+            background: white;
+        }
+
+        #logs {
+            background: #222;
+            color: #0f0;
+            padding: 10px;
+            text-align: left;
+            height: 150px;
+            overflow-y: auto;
+            margin-top: 20px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Strona Matka (Symulacja Candy Cafe)</h1>
+    <p>Poniżej znajduje się gra w ramce (iframe). Graj i obserwuj logi.</p>
+
+    <iframe id="game-frame" src="index.html"></iframe>
+
+    <h3>Logi komunikacji (postMessage):</h3>
+    <div id="logs">Oczekiwanie na wiadomości z gry...<br></div>
+
+    <script>
+        const logs = document.getElementById('logs');
+
+        function log(msg) {
+            logs.innerHTML += `> ${msg}<br>`;
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        window.addEventListener('message', (event) => {
+            // W prawdziwej stronie warto sprawdzać event.origin dla bezpieczeństwa
+            const data = event.data;
+
+            log(`Otrzymano wiadomość: ${JSON.stringify(data)}`);
+
+            if (data.type === 'GAME_SCORE') {
+                log(`✅ WIN! Wynik gracza: ${data.score}. Zapisywanie w bazie strony-matki...`);
+            }
+
+            if (data.type === 'GAME_CLOSE') {
+                log(`❌ CLOSE! Gracz zamknął grę. Ukrywam modal...`);
+                // Tutaj normalnie byłoby: document.getElementById('game-modal').style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

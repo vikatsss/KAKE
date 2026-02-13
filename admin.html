@@ -92,14 +92,13 @@
             }
 
             try {
-                const origin = window.location.origin; // Dynamically get the current origin
-                const res = await fetch(`${origin}/api/redeem`, {
+                const res = await fetch('/api/redeem', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-Admin-Password': password // W tym polu wpisz hasło administratora (CANDY_BOSS)
+                        'X-Admin-Password': password
                     },
-                    body: JSON.stringify({ code }) // W tym polu wpisz kod z kuponu
+                    body: JSON.stringify({ code })
                 });
                 const data = await res.json();
 

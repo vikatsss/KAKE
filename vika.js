@@ -337,8 +337,7 @@ async function claimCoupon() {
   }
 
   try {
-    const origin = window.location.origin; // Dynamically get the current origin (e.g., https://candy-cafe-rabka.loca.lt)
-    const response = await fetch(`${origin}/api/win`, {
+    const response = await fetch('/api/win', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ phone: phone })
